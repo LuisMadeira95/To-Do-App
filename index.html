@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App | Luis Silva</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="todo-container">
+        <header class="todo-header">
+            <h1 class="todo-title">Lista de Tarefas</h1>
+            <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </header>
+
+        <div class="todo-input-area">
+            <div class="field">
+                <input
+                    type="text"
+                    id="todoInput"
+                    placeholder=" "
+                    autocomplete="off"
+                >
+                <label for="todoInput">Escreve uma tarefa...</label>
+            </div>
+            <button id="addBtn" class="btn">Adicionar</button>
+        </div>
+
+        <div class="todo-filters">
+            <div class="filters-left">
+                <button class="filter-btn" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="active">Ativas</button>
+                <button class="filter-btn" data-filter="completed">Concluídas</button>
+            </div>
+            <div class="filters-right">
+                <span id="taskCounter" class="task-counter">0 tarefas</span>
+                <button id="clearCompleted" class="clear-btn">Limpar concluídas</button>
+            </div>
+        </div>
+
+        <ul id="todoList" class="todo-list">
+            <!-- tarefas aparecem aqui -->
+        </ul>
+    </div>
+
+    <script src="javascript/script.js"></script>
+</body>
+</html>

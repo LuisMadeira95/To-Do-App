@@ -1,0 +1,385 @@
+/* =========================================================
+   VARIÁVEIS — TEMA CLARO (DEFAULT)
+   ========================================================= */
+:root {
+    --bg: #F7E9EC;
+    --bg-box: #FFFFFF;
+    --bg-item: #FBEFF2;
+
+    --text: #3A1C27;
+    --text-light: #7A5A64;
+
+    --bordeaux: #E6396A;
+    --bordeaux-light: #FF4F85;
+
+    --border-soft: #F0D3DB;
+
+    --radius: 10px;
+    --transition: 0.25s ease;
+}
+
+/* =========================================================
+   TEMA ESCURO
+   ========================================================= */
+body.dark-theme {
+    --bg: #1A0F14;
+    --bg-box: #2D1620;
+    --bg-item: #3A1C27;
+
+    --text: #F8EDEF;
+    --text-light: #D8C2C7;
+
+    --bordeaux: #E6396A;
+    --bordeaux-light: #FF4F85;
+
+    --border-soft: #4A2430;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+.todo-container {
+    width: 100%;
+    max-width: 550px;
+    background-color: var(--bg-box);
+    padding: 30px;
+    border-radius: var(--radius);
+    border: 2px solid var(--bordeaux);
+    box-shadow: 0 0 15px rgba(230, 57, 106, 0.25);
+    animation: fadeIn 0.6s ease;
+    transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.todo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.todo-title {
+    font-size: 26px;
+    color: var(--bordeaux);
+}
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--bordeaux);
+    background: transparent;
+    color: var(--bordeaux-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 18px;
+}
+
+.theme-toggle:hover {
+    background-color: var(--bordeaux);
+    color: var(--bg);
+    box-shadow: 0 0 10px rgba(230, 57, 106, 0.6);
+}
+
+/* =========================================================
+   INPUT + BOTÃO
+   ========================================================= */
+.todo-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Placeholder animado */
+.field {
+    position: relative;
+    flex: 1;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: var(--radius);
+    border: 2px solid var(--bordeaux);
+    background-color: var(--bg-item);
+    color: var(--text);
+    font-size: 16px;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.field label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 14px;
+    pointer-events: none;
+    transition: 0.2s ease;
+    background-color: transparent;
+}
+
+/* quando focado ou com texto */
+.field input:focus {
+    box-shadow: 0 0 8px rgba(230, 57, 106, 0.4);
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: 11px;
+    padding: 0 4px;
+    background-color: var(--bg-box);
+    color: var(--bordeaux);
+}
+
+/* Botão principal */
+.btn {
+    padding: 12px 20px;
+    background-color: transparent;
+    border: 2px solid var(--bordeaux);
+    color: var(--bordeaux-light);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn:hover {
+    background-color: var(--bordeaux);
+    color: var(--bg);
+    box-shadow: 0 0 10px rgba(230, 57, 106, 0.6);
+}
+
+/* =========================================================
+   FILTROS + CONTADOR + LIMPAR
+   ========================================================= */
+.todo-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filters-left {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filters-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    border: 2px solid var(--bordeaux);
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 13px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: var(--bordeaux);
+    color: var(--bg);
+    box-shadow: 0 0 8px rgba(230, 57, 106, 0.5);
+}
+
+.task-counter {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.clear-btn {
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 12px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.clear-btn:hover {
+    border-color: var(--bordeaux);
+    color: var(--bordeaux);
+}
+
+/* =========================================================
+   LISTA DE TAREFAS
+   ========================================================= */
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-item {
+    background-color: var(--bg-item);
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 2px solid var(--bordeaux);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.25s ease;
+    transition: background-color var(--transition), border-color var(--transition), transform 0.15s ease;
+}
+
+.todo-item:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.todo-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+/* checkbox custom */
+.check-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--bordeaux);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+    position: relative;
+}
+
+.check-circle::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--bordeaux);
+    transform: scale(0);
+    transition: transform 0.2s ease;
+}
+
+.todo-item.completed .check-circle::after {
+    transform: scale(1);
+}
+
+/* animação de “check” */
+.todo-item.just-completed .check-circle {
+    box-shadow: 0 0 10px rgba(230, 57, 106, 0.8);
+}
+
+/* texto */
+.todo-text {
+    flex: 1;
+    cursor: pointer;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+/* botão remover */
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: var(--bordeaux-light);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 4px 6px;
+}
+
+.remove-btn:hover {
+    color: #ff6b6b;
+    transform: scale(1.2);
+}
+
+/* animação de remoção */
+.remove-animation {
+    animation: fadeOut 0.25s ease forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateX(20px); }
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 480px) {
+    .todo-container {
+        padding: 20px;
+    }
+
+    .todo-header {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .todo-title {
+        font-size: 22px;
+    }
+
+    .todo-filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filters-right {
+        justify-content: space-between;
+        width: 100%;
+    }
+}
